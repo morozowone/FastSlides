@@ -154,7 +154,6 @@ def create_or_update_user(user_id: int, username: str, referral_code: str = None
 
 
 def set_user_template(user_id: int, template_name: str):
-    # сохраняем в БД только название (без номера в начале, если есть)
     try:
         template_name = template_name[(template_name.index(' ') + 1):]
     except Exception:
@@ -931,10 +930,11 @@ async def notify_free_presentation():
 # ===================== Запуск бота =====================
 async def main():
     init_db()
-    print("🤖 Бот запущен!")
+    print("Bot works!")
     asyncio.create_task(notify_free_presentation())
     await dp.start_polling(bot)
 
 
 if __name__ == "__main__":
     asyncio.run(main())
+
